@@ -3,7 +3,7 @@ const projects = [
     title: 'Otis Dynamics', category: 'ROBOTICS RESEARCH', anchor: 'otis-dynamics',
     description: 'An illustrative mobile manipulator showing the wheeled base, sensing head, team-built arm, and magnetic tactile-sensing research.',
     parts: [
-      ['Mobile base', 'My primary individual ownership covers low-level firmware, BLDC controller integration, and drivetrain bring-up before higher-level robotics integration.'],
+      ['Mobile base', 'My main contributions cover low-level firmware, BLDC controller integration, and drivetrain bring-up before higher-level robotics integration.'],
       ['Perception', 'The team platform incorporates LiDAR, depth cameras, ROS 2 navigation research, and RViz visualization.'],
       ['Arm & hand', 'The team collaboratively developed the arm and hand. I assisted with development and integration. Primary design ownership belongs to other team members.'],
       ['Tactile research', 'I am investigating magnets and magnetic-field sensors within soft grippers to estimate grasp state and detect slip. Validation and robot integration remain outstanding.'],
@@ -32,39 +32,34 @@ const projects = [
       <rect class="software-strip" x="171" y="435" width="378" height="31" rx="8"/><text class="diagram-small" text-anchor="middle" x="360" y="456">ROS 2 · Navigation research · RViz</text>',
   },
   {
-    title: 'FulfillAI', category: 'WAREHOUSE SIMULATION', anchor: 'fulfillai',
-    description: 'A warehouse floor with shelves and robot routes, connected to a planning engine, persistent backend, and 3D operations dashboard.',
-    parts: [
-      ['Warehouse', 'Inventory reservation, pickup, transport, and delivery connect to order completion. A documented scenario completed 200 orders using 100 robots in 764 ticks.'],
-      ['Planning engine', 'Python discrete ticks, custom A* pathfinding, task allocation, and space-time reservations coordinate robots and warehouse tasks.'],
-      ['Persistent backend', 'FastAPI and PostgreSQL hold authoritative state. Redis Streams and a transactional outbox support event processing and recovery.'],
-      ['3D dashboard', 'React, TypeScript, and Three.js visualize robots, inventory, orders, and operational state. Development used AI assistance.'],
+    "title": "FulfillAI 2.0",
+    "category": "RESEARCH INFRASTRUCTURE",
+    "anchor": "fulfillai",
+    "description": "Five independently usable research engines connect worlds and computational models through controlled interactions, reproducible experiments, and verified analysis. This is an illustrative architecture diagram.",
+    "parts": [
+        [
+            "Environment Engine",
+            "Define the world, observations, logical clock, and repeatable starting state. Environments include physical simulation, spatial tasks, and abstract causal rules."
+        ],
+        [
+            "Model Engine",
+            "Register an exact computational system version and expose its supported operations. Python, process, executable, and service adapters do not prescribe one learning architecture."
+        ],
+        [
+            "Interaction Engine",
+            "Control what each participant observes, when it runs, which actions it may take, and how feedback and checkpoints are coordinated."
+        ],
+        [
+            "Experiment Engine",
+            "Pin the protocol, dispatch independent trials, preserve interrupted attempts, and recover compatible checkpoints with traceable scientific evidence."
+        ],
+        [
+            "Analytics Engine",
+            "Analyze verified evidence snapshots with explicit trial and attempt selection, retained failures and missing data, comparisons, uncertainty estimates, and reproducible reports."
+        ]
     ],
-    scene: '<g class="diagram-part" data-part="0">\
-      <rect class="warehouse-floor" x="27" y="92" width="355" height="325" rx="14"/>\
-      <path class="floor-grid" d="M27 157h355M27 222h355M27 287h355M27 352h355M98 92v325m71-325v325m71-325v325m71-325v325"/>\
-      <text class="diagram-text" x="43" y="63">Warehouse floor</text>\
-      <g class="shelves"><rect x="57" y="122" width="76" height="56" rx="4"/><path d="M57 150h76m-51-28v56m25-56v56"/>\
-      <rect x="161" y="122" width="76" height="56" rx="4"/><path d="M161 150h76m-51-28v56m25-56v56"/>\
-      <rect x="265" y="122" width="76" height="56" rx="4"/><path d="M265 150h76m-51-28v56m25-56v56"/>\
-      <rect x="57" y="246" width="76" height="56" rx="4"/><path d="M57 274h76m-51-28v56m25-56v56"/>\
-      <rect x="265" y="246" width="76" height="56" rx="4"/><path d="M265 274h76m-51-28v56m25-56v56"/></g>\
-      <path class="route" d="M95 212h104v122h104v42"/><path class="route-alt" d="M303 212H199v-17"/>\
-      <g class="warehouse-robot" transform="translate(82 199)"><rect width="27" height="26" rx="7"/><circle cx="7" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><path d="M5 26v5m17-5v5"/></g>\
-      <g class="warehouse-robot" transform="translate(186 316)"><rect width="27" height="26" rx="7"/><circle cx="7" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><path d="M5 26v5m17-5v5"/></g>\
-      <g class="warehouse-robot" transform="translate(290 199)"><rect width="27" height="26" rx="7"/><circle cx="7" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><path d="M5 26v5m17-5v5"/></g>\
-      <rect class="delivery" x="265" y="366" width="78" height="33" rx="6"/><text class="diagram-small" x="276" y="388">Delivery</text>\
-      <text class="diagram-small" x="42" y="442">Shelves · routes · fulfillment</text></g>\
-      <g class="diagram-part" data-part="1"><path class="connector directed" d="M432 137h-42"/>\
-      <rect class="callout" x="432" y="86" width="263" height="96" rx="12"/><text class="diagram-text" x="450" y="117">Planning engine</text>\
-      <text class="diagram-small" x="450" y="143">A* + space-time reservations</text><text class="diagram-small" x="450" y="165">Task allocation · discrete ticks</text></g>\
-      <g class="diagram-part" data-part="2"><path class="connector directed" d="M565 190v35"/><path class="connector" d="M382 270h50"/>\
-      <rect class="callout" x="432" y="232" width="263" height="94" rx="12"/><text class="diagram-text" x="450" y="262">Persistent state</text>\
-      <text class="diagram-small" x="450" y="287">FastAPI + PostgreSQL</text><text class="diagram-small" x="450" y="309">Redis Streams + outbox</text></g>\
-      <g class="diagram-part" data-part="3"><path class="connector directed" d="M565 334v35"/>\
-      <rect class="callout" x="432" y="376" width="263" height="77" rx="12"/><text class="diagram-text" x="450" y="405">3D operations dashboard</text>\
-      <text class="diagram-small" x="450" y="432">React · TypeScript · Three.js</text></g>',
-  },
+    "scene": "<path class=\"connector directed\" d=\"M175 174v25h105v16M545 174v25H440v16M280 309v23H175v18M440 309v23h105v18M315 396h90\"/>\n<g class=\"diagram-part\" data-part=\"0\"><rect class=\"callout\" x=\"35\" y=\"80\" width=\"280\" height=\"94\" rx=\"12\"/><text class=\"diagram-text\" x=\"55\" y=\"111\">Environment Engine</text><text class=\"diagram-small\" x=\"55\" y=\"139\">Worlds · sensors · logical time</text><text class=\"diagram-small\" x=\"55\" y=\"160\">Seeded reset and snapshots</text></g>\n<g class=\"diagram-part\" data-part=\"1\"><rect class=\"callout\" x=\"405\" y=\"80\" width=\"280\" height=\"94\" rx=\"12\"/><text class=\"diagram-text\" x=\"425\" y=\"111\">Model Engine</text><text class=\"diagram-small\" x=\"425\" y=\"139\">Versioned systems and workers</text><text class=\"diagram-small\" x=\"425\" y=\"160\">State · learning · operations</text></g>\n<g class=\"diagram-part\" data-part=\"2\"><rect class=\"callout\" x=\"220\" y=\"215\" width=\"280\" height=\"94\" rx=\"12\"/><text class=\"diagram-text\" x=\"240\" y=\"246\">Interaction Engine</text><text class=\"diagram-small\" x=\"240\" y=\"274\">Audience · timing · feedback</text><text class=\"diagram-small\" x=\"240\" y=\"295\">Permissions and checkpoints</text></g>\n<g class=\"diagram-part\" data-part=\"3\"><rect class=\"callout\" x=\"35\" y=\"350\" width=\"280\" height=\"94\" rx=\"12\"/><text class=\"diagram-text\" x=\"55\" y=\"381\">Experiment Engine</text><text class=\"diagram-small\" x=\"55\" y=\"409\">Pinned plans · independent trials</text><text class=\"diagram-small\" x=\"55\" y=\"430\">Recovery and sealed evidence</text></g>\n<g class=\"diagram-part\" data-part=\"4\"><rect class=\"callout\" x=\"405\" y=\"350\" width=\"280\" height=\"94\" rx=\"12\"/><text class=\"diagram-text\" x=\"425\" y=\"381\">Analytics Engine</text><text class=\"diagram-small\" x=\"425\" y=\"409\">Verified snapshots and comparisons</text><text class=\"diagram-small\" x=\"425\" y=\"430\">Reproducible research reports</text></g>\n<text class=\"diagram-small\" x=\"360\" y=\"42\" text-anchor=\"middle\">Agent CLI / SDK · human Research Workspace</text>"
+},
   {
     title: 'AWD Electric Go-Kart', category: 'ELECTRONICS FUNCTIONAL', anchor: 'go-kart',
     description: 'An illustrative top view showing four independent wheel drives, four controllers, Teensy control signals, and power distribution. Dashed outlines identify pending work.',
@@ -110,11 +105,32 @@ const walkthroughs = {
     [3, 'Research tactile feedback', 'Magnetic sensing in soft grippers is an ongoing research workstream. Grasp-state estimation, slip detection, validation, and integration remain under investigation.'],
   ],
   fulfillai: [
-    [1, 'Allocate a task and reserve a route', 'The planning engine uses A* and space-time reservations to coordinate where robots move and when they occupy each position.'],
-    [0, 'Move inventory through the warehouse', 'Robots pick up inventory, transport it, and deliver it for order fulfillment. The moving robot illustrates this workflow.'],
-    [2, 'Persist the operation', 'FastAPI and PostgreSQL maintain authoritative robot, inventory, and order state. Redis Streams and a transactional outbox support event processing and recovery.'],
-    [3, 'Visualize the current state', 'The React, TypeScript, and Three.js dashboard presents robot movement, inventory, orders, and operational state.'],
-  ],
+    [
+        0,
+        "Define the experiment’s world",
+        "Choose the environment, seed, sensors, and observation settings. Retain the initial state and configuration so comparisons can be repeated."
+    ],
+    [
+        1,
+        "Register the computational system",
+        "Select the exact model package and the operations it supports. Learning and memory are capabilities to study, not assumptions imposed by the platform."
+    ],
+    [
+        2,
+        "Control the interaction",
+        "Bind observation audiences, sampling rates, permissions, actions, and feedback while coordinating logical time across participants."
+    ],
+    [
+        3,
+        "Run independent trials and preserve evidence",
+        "Pin the plan, dispatch trials, retain failed or interrupted attempts, and recover supported checkpoints without losing their provenance."
+    ],
+    [
+        4,
+        "Compare results and reproduce the report",
+        "Use verified finalized evidence to compare conditions, retain missingness and failures, inspect uncertainty, and export the analysis."
+    ]
+],
   'go-kart': [
     [2, 'Distribute electrical power', 'The 36 V lithium-ion system supplies four independent ZS-X11H controllers. Orange traces illustrate the power connections.'],
     [1, 'Send motor commands', 'The Teensy 4.0 firmware sends speed, direction, and braking commands. Light traces illustrate these tested control relationships.'],
